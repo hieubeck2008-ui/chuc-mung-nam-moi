@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Năm Mới 2026</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #8b0000, #b30000, #ffcc00);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff8dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+}
+
+.container {
+    background: rgba(0,0,0,0.35);
+    padding: 35px 45px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px gold;
+}
+
+h1 {
+    font-size: 52px;
+    animation: glow 2s infinite alternate;
+}
+
+.signature {
+    font-size: 20px;
+    margin-top: 10px;
+    color: #ffd700;
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+#countdown {
+    font-size: 28px;
+    color: gold;
+    margin-top: 10px;
+}
+
+.controls {
+    margin-top: 15px;
+}
+
+input[type="range"] {
+    width: 200px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    font-size: 18px;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffd700;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 35px orange; }
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎆 Chúc Mừng Năm Mới 2026 🎆</h1>
+
+    <p class="signature">
+        🌸 Lê Minh Hiếu Chúc Tất Cả Mọi Người Năm Mới Vui Vẻ 🌸
+    </p>
+
+    <p>
+        Chúc bạn một năm mới<br>
+        💖 Sức khỏe – 🎯 Thành công – 😊 Hạnh phúc
+    </p>
+
+    <div id="countdown"></div>
+
+    <div class="controls">
+        🔊 Âm lượng<br>
+        <input type="range" min="0" max="1" step="0.01" value="0.5" id="volume">
+    </div>
+
+    <button onclick="liXi()">🧧 Nhận Lì Xì</button>
+    <p id="lixiText"></p>
+
+    <p style="font-size:14px;opacity:0.8;">
+        👉 Click vào màn hình để bật nhạc Tết 🎵
+    </p>
+</div>
+
+<audio id="music"></audio>
+
+<script>
+// ===== NHẠC =====
+const playlist = ["Tết-Đến-Thật-Rồi.mp3", "Chuyện-Cũ-Bỏ-Qua.mp3", "Tết-Đong-Đầy.mp3"];
+let songIndex = 0;
+let started = false;
+
+const music = document.getElementById("music");
+const volume = document.getElementById("volume");
+
+music.volume = volume.value;
+volume.oninput = () => music.volume = volume.value;
+
+function playSong() {
+    music.src = playlist[songIndex];
+    music.play();
+}
+
+music.onended = () => {
+    songIndex = (songIndex + 1) % playlist.length;
+    playSong();
+};
+
+document.body.addEventListener("click", () => {
+    if (!started) {
+        playSong();
+        started = true;
+    }
+});
+
+// ===== ĐẾM NGƯỢC =====
+function countdown() {
+    const t = new Date("January 1, 2026 00:00:00").getTime();
+    const n = new Date().getTime();
+    const d = t - n;
+
+    if (d < 0) {
+        document.getElementById("countdown").innerText = "🎉 CHÀO MỪNG 2026 🎉";
+        return;
+    }
+
+    const days = Math.floor(d / (1000*60*60*24));
+    const h = Math.floor((d/(1000*60*60))%24);
+    const m = Math.floor((d/(1000*60))%60);
+    const s = Math.floor((d/1000)%60);
+
+    document.getElementById("countdown").innerText =
+        `⏳ ${days} ngày ${h} giờ ${m} phút ${s} giây`;
+}
+
+setInterval(countdown, 1000);
+countdown();
+
+// ===== LÌ XÌ =====
+function liXi() {
+    const money = [
+        "5.000đ", "2.000đ", "5.000đ",
+        "1.000đ", "2.000đ",
+        "5.000đ", "1.000đ"
+    ];
+    const wish = [
+        "Vạn sự như ý",
+        "Tiền vào như nước",
+        "Sức khỏe dồi dào",
+        "Gia đình hạnh phúc",
+        "Học tập – Công việc thuận lợi"
+    ];
+
+    document.getElementById("lixiText").innerHTML =
+        `🧧 Lì xì: <b>${money[Math.floor(Math.random()*money.length)]}</b>
+        <br>✨ ${wish[Math.floor(Math.random()*wish.length)]}`;
+}
+
+// ===== PHÁO HOA =====
+setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * window.innerWidth + "px";
+    f.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1500);
+}, 250);
+</script>
+
+</body>
+</html>
